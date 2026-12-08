@@ -13,7 +13,7 @@ val mainModule = module {
 
     includes(
         mainPlatformModule,
-        presenterModule,
+        viewModelsModule,
         dataModule,
     )
 

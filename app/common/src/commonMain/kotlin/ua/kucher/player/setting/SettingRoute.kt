@@ -10,7 +10,7 @@ import ua.kucher.player.openUrl
 @Composable
 internal fun SettingRoute(
     router: AppRouter,
-    presenter: SettingPresenter
+    viewModel: SettingViewModel
 ) {
     val githubUrl = stringResource(Res.string.github_url)
 

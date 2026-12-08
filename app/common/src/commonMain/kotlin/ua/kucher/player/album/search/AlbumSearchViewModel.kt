@@ -1,5 +1,7 @@
 package ua.kucher.player.album.search
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -8,13 +10,12 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import ua.kucher.player.common.toUi
-import ua.kucher.player.core.ui.presenter.Presenter
 import ua.kucher.player.data.albun.AlbumRepository
 
 @OptIn(ExperimentalCoroutinesApi::class)
-internal class AlbumSearchPresenter(
+internal class AlbumSearchViewModel(
     private val albumRepository: AlbumRepository,
-) : Presenter() {
+) : ViewModel() {
 
     private val searchQuery = MutableStateFlow("")
 
@@ -35,7 +36,7 @@ internal class AlbumSearchPresenter(
             searchResult = result
         )
     }.stateIn(
-        scope = scope,
+        scope = viewModelScope,
         started = SharingStarted.Eagerly,
         initialValue = AlbumSearchUiState()
     )

@@ -10,14 +10,14 @@ import ua.kucher.player.navigation.navigateToArtistSearch
 @Composable
 internal fun ArtistListRoute(
     router: AppRouter,
-    presenter: ArtistListPresenter
+    viewModel: ArtistListViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     ArtistListScreen(
         uiState = uiState,
-        onRefresh = presenter::refresh,
+        onRefresh = viewModel::refresh,
         onBackClick = router::navigateBack,
         onSearch = router::navigateToArtistSearch,
         onArtistClick = router::navigateToArtist,

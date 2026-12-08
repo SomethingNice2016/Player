@@ -11,9 +11,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import org.koin.compose.viewmodel.koinViewModel
 import ua.kucher.player.core.ui.backhandler.PlatformBackHandler
-import ua.kucher.player.musicplayer.MusicPlayerPresenter
 import ua.kucher.player.musicplayer.MusicPlayerRoute
+import ua.kucher.player.musicplayer.MusicPlayerViewModel
 import ua.kucher.player.navigation.AppRoute
 import ua.kucher.player.navigation.AppRouter
 import ua.kucher.player.navigation.PlayerNavDisplay
@@ -21,13 +22,12 @@ import ua.kucher.player.navigation.menuItems
 import ua.kucher.player.navigation.rememberRouter
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.bottombar.BottomBar
-import ua.kucher.player.theme.extensions.koinPresenter
 import ua.kucher.player.theme.extensions.rememberMiniPlayerPadding
 
 @Composable
 fun App() {
 
-    val playerPresenter: MusicPlayerPresenter = koinPresenter()
+    val playerViewModel: MusicPlayerViewModel = koinViewModel()
 
     val router: AppRouter = rememberRouter {
         AppRoute.Home()
@@ -47,13 +47,13 @@ fun App() {
 
         LaunchedEffect(router.currentRoute) {
             if (playerExpanded) {
-                playerPresenter.collapsePlayer()
+                playerViewModel.collapsePlayer()
             }
         }
 
         MusicPlayerRoute(
             modifier = Modifier.fillMaxSize(),
-            presenter = playerPresenter,
+            viewModel = playerViewModel,
             router = router,
             onPlayerExpanded = { expanded ->
                 playerExpanded = expanded
@@ -81,7 +81,7 @@ fun App() {
             }
         }
         PlatformBackHandler(playerExpanded) {
-            playerPresenter.collapsePlayer()
+            playerViewModel.collapsePlayer()
         }
     }
 }

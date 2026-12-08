@@ -35,6 +35,8 @@ kotlin {
             //koin
             api(libs.koin.core)
             api(libs.koin.compose.core)
+            api(libs.koin.viewModel.compose)
+            api(libs.koin.viewModel)
 
             //image loader
             implementation(libs.coil.compose)

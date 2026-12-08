@@ -9,14 +9,14 @@ import ua.kucher.player.navigation.navigateToAlbum
 @Composable
 internal fun AlbumSearchRoute(
     router: AppRouter,
-    presenter: AlbumSearchPresenter
+    viewModel: AlbumSearchViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     AlbumSearchScreen(
         uiState = uiState,
-        onSearch = presenter::search,
+        onSearch = viewModel::search,
         onBackClick = router::navigateBack,
         onAlbumClick = router::navigateToAlbum,
         onMenuClick = { id ->

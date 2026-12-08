@@ -1,24 +1,25 @@
 package ua.kucher.player
 
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import ua.kucher.player.album.detail.AlbumDetailPresenter
-import ua.kucher.player.album.list.AlbumListPresenter
-import ua.kucher.player.album.search.AlbumSearchPresenter
-import ua.kucher.player.artist.detail.ArtistDetailPresenter
-import ua.kucher.player.artist.list.ArtistListPresenter
-import ua.kucher.player.artist.search.ArtistSearchPresenter
-import ua.kucher.player.home.HomePresenter
-import ua.kucher.player.musicplayer.MusicPlayerPresenter
-import ua.kucher.player.setting.SettingPresenter
-import ua.kucher.player.song.allsongs.AllSongPresenter
-import ua.kucher.player.song.favorite.FavoriteSongPresenter
-import ua.kucher.player.song.menu.SongMenuPresenter
-import ua.kucher.player.song.search.SongsSearchPresenter
+import ua.kucher.player.album.detail.AlbumDetailViewModel
+import ua.kucher.player.album.list.AlbumListViewModel
+import ua.kucher.player.album.search.AlbumSearchViewModel
+import ua.kucher.player.artist.detail.ArtistDetailViewModel
+import ua.kucher.player.artist.list.ArtistListViewModel
+import ua.kucher.player.artist.search.ArtistSearchViewModel
+import ua.kucher.player.home.HomeViewModel
+import ua.kucher.player.musicplayer.MusicPlayerViewModel
+import ua.kucher.player.setting.SettingViewModel
+import ua.kucher.player.song.allsongs.AllSongViewModel
+import ua.kucher.player.song.favorite.FavoriteSongViewModel
+import ua.kucher.player.song.menu.SongMenuViewModel
+import ua.kucher.player.song.search.SongsSearchViewModel
 
-internal val presenterModule = module {
+internal val viewModelsModule = module {
 
-    factory {
-        MusicPlayerPresenter(
+    viewModel {
+        MusicPlayerViewModel(
             playbackController = get(),
             songRepository = get(),
             songMapper = get(),
@@ -27,26 +28,16 @@ internal val presenterModule = module {
         )
     }
 
-    factory {
-        SongsSearchPresenter(
+    viewModel {
+        SongsSearchViewModel(
             playbackController = get(),
             songRepository = get(),
             songMapper = get(),
         )
     }
 
-    factory {
-        HomePresenter(
-            songRepository = get(),
-            artistRepository = get(),
-            albumRepository = get(),
-            playbackController = get(),
-            songMapper = get(),
-        )
-    }
-
-    factory {
-        AllSongPresenter(
+    viewModel {
+        HomeViewModel(
             songRepository = get(),
             artistRepository = get(),
             albumRepository = get(),
@@ -55,8 +46,8 @@ internal val presenterModule = module {
         )
     }
 
-    factory {
-        FavoriteSongPresenter(
+    viewModel {
+        AllSongViewModel(
             songRepository = get(),
             artistRepository = get(),
             albumRepository = get(),
@@ -65,36 +56,46 @@ internal val presenterModule = module {
         )
     }
 
-    factory {
-        ArtistListPresenter(
+    viewModel {
+        FavoriteSongViewModel(
+            songRepository = get(),
+            artistRepository = get(),
+            albumRepository = get(),
+            playbackController = get(),
+            songMapper = get(),
+        )
+    }
+
+    viewModel {
+        ArtistListViewModel(
             artistRepository = get(),
         )
     }
 
-    factory {
-        ArtistSearchPresenter(
+    viewModel {
+        ArtistSearchViewModel(
             artistRepository = get(),
         )
     }
 
-    factory {
-        AlbumListPresenter(
+    viewModel {
+        AlbumListViewModel(
             albumRepository = get(),
         )
     }
 
-    factory {
-        AlbumSearchPresenter(
+    viewModel {
+        AlbumSearchViewModel(
             albumRepository = get(),
         )
     }
 
-    factory {
-        SettingPresenter()
+    viewModel {
+        SettingViewModel()
     }
 
-    factory { (songId: Long) ->
-        SongMenuPresenter(
+    viewModel { [songId: Long] ->
+        SongMenuViewModel(
             songId = songId,
             mapper = get(),
             playbackController = get(),
@@ -103,8 +104,8 @@ internal val presenterModule = module {
         )
     }
 
-    factory { (albumId: Long) ->
-        AlbumDetailPresenter(
+    viewModel { [albumId: Long] ->
+        AlbumDetailViewModel(
             albumId = albumId,
             albumRepository = get(),
             songRepository = get(),
@@ -113,8 +114,8 @@ internal val presenterModule = module {
         )
     }
 
-    factory { (artistId: Long) ->
-        ArtistDetailPresenter(
+    viewModel { [artistId: Long] ->
+        ArtistDetailViewModel(
             artistId = artistId,
             artistRepository = get(),
             albumRepository = get(),

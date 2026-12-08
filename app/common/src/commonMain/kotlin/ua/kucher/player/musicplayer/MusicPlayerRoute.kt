@@ -23,13 +23,13 @@ private const val ANIMATION_DURATION_MILLIS = 500
 @Composable
 internal fun MusicPlayerRoute(
     modifier: Modifier = Modifier,
-    presenter: MusicPlayerPresenter,
+    viewModel: MusicPlayerViewModel,
     router: AppRouter,
     onPlayerExpanded: (Boolean) -> Unit,
     content: @Composable () -> Unit = {}
 ) {
 
-    val state by presenter.uiState.collectAsState(null)
+    val state by viewModel.uiState.collectAsState(null)
 
     val scope = rememberCoroutineScope()
 
@@ -51,7 +51,7 @@ internal fun MusicPlayerRoute(
 
     onPlayerExpanded(expandPlayerProgress.value.toBool())
 
-    ObserveOneTimeEvents(presenter.event) { event ->
+    ObserveOneTimeEvents(viewModel.event) { event ->
         when (event) {
             MusicPlayerEvent.CollapsePlayer -> {
                 job?.cancel()
@@ -84,17 +84,17 @@ internal fun MusicPlayerRoute(
         content = content,
         state = state,
         expandPlayerProgress = expandPlayerProgress,
-        onPlay = presenter::playById,
-        onForward = presenter::forward,
-        onPrevious = presenter::back,
-        onPlayPause = presenter::playPause,
-        onShuffle = presenter::shuffle,
-        onRepeat = presenter::repeat,
-        onSeek = presenter::seekToPosition,
-        onTitleLongClick = presenter::copySongTitle,
-        onArtistLongClick = presenter::copyArtistName,
-        collapsePlayer = presenter::collapsePlayer,
-        expandPlayer = presenter::expandPlayer,
+        onPlay = viewModel::playById,
+        onForward = viewModel::forward,
+        onPrevious = viewModel::back,
+        onPlayPause = viewModel::playPause,
+        onShuffle = viewModel::shuffle,
+        onRepeat = viewModel::repeat,
+        onSeek = viewModel::seekToPosition,
+        onTitleLongClick = viewModel::copySongTitle,
+        onArtistLongClick = viewModel::copyArtistName,
+        collapsePlayer = viewModel::collapsePlayer,
+        expandPlayer = viewModel::expandPlayer,
         onVerticalDrag = { delta ->
             job?.cancel()
             job = scope.launch {

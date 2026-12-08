@@ -1,6 +1,7 @@
 package ua.kucher.player.musicplayer
 
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
@@ -13,19 +14,17 @@ import ua.kucher.player.core.common.coroutines.combineNotNull
 import ua.kucher.player.core.common.coroutines.flatMapNotNullLatest
 import ua.kucher.player.core.common.coroutines.mapNotNull
 import ua.kucher.player.core.common.datetime.TimeFormatter
-import ua.kucher.player.core.ui.presenter.Presenter
 import ua.kucher.player.data.song.SongRepository
 import ua.kucher.player.entity.Song
 import ua.kucher.player.playback.PlaybackController
 
-@OptIn(ExperimentalCoroutinesApi::class)
-internal class MusicPlayerPresenter(
+internal class MusicPlayerViewModel(
     private val playbackController: PlaybackController,
     private val timeFormatter: TimeFormatter,
     private val clipboardController: ClipboardController,
     private val songRepository: SongRepository,
     private val songMapper: Song.Mapper<SongUi>,
-) : Presenter() {
+) : ViewModel() {
 
     private val eventChanner = Channel<MusicPlayerEvent>(capacity = Channel.BUFFERED)
 
@@ -68,7 +67,7 @@ internal class MusicPlayerPresenter(
     }
 
     fun playById(id: Long) {
-        scope.launch {
+        viewModelScope.launch {
             uiState.firstOrNull()?.let { state ->
                 if (id != state.currentSong.id)
                     songRepository.getSongById(id).firstOrNull()?.let { song ->
@@ -83,7 +82,7 @@ internal class MusicPlayerPresenter(
     }
 
     fun shuffle() {
-        scope.launch {
+        viewModelScope.launch {
             uiState.firstOrNull()?.isShuffle?.let { shuffle ->
                 playbackController.setShuffleMode(!shuffle)
             }
@@ -91,7 +90,7 @@ internal class MusicPlayerPresenter(
     }
 
     fun repeat() {
-        scope.launch {
+        viewModelScope.launch {
             uiState.firstOrNull()?.repeatMode?.let { repeat ->
                 playbackController.setRepeatMode(repeat.getNext())
             }
@@ -99,19 +98,19 @@ internal class MusicPlayerPresenter(
     }
 
     fun collapsePlayer() {
-        scope.launch {
+        viewModelScope.launch {
             eventChanner.send(MusicPlayerEvent.CollapsePlayer)
         }
     }
 
     fun expandPlayer() {
-        scope.launch {
+        viewModelScope.launch {
             eventChanner.send(MusicPlayerEvent.ExpandPlayer)
         }
     }
 
     fun copySongTitle() {
-        scope.launch {
+        viewModelScope.launch {
             uiState.firstOrNull()?.currentSong?.title?.let { title ->
                 clipboardController.setText(title)
             }
@@ -119,7 +118,7 @@ internal class MusicPlayerPresenter(
     }
 
     fun copyArtistName() {
-        scope.launch {
+        viewModelScope.launch {
             uiState.firstOrNull()?.currentSong?.artistName?.let { artistName ->
                 clipboardController.setText(artistName)
             }

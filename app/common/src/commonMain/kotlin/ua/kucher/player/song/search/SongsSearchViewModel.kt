@@ -1,5 +1,7 @@
 package ua.kucher.player.song.search
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -10,17 +12,16 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import ua.kucher.player.common.SongUi
-import ua.kucher.player.core.ui.presenter.Presenter
 import ua.kucher.player.data.song.SongRepository
 import ua.kucher.player.entity.Song
 import ua.kucher.player.playback.PlaybackController
 
 @OptIn(ExperimentalCoroutinesApi::class)
-internal class SongsSearchPresenter(
+internal class SongsSearchViewModel(
     private val songRepository: SongRepository,
     private val playbackController: PlaybackController,
     private val songMapper: Song.Mapper<SongUi>,
-) : Presenter() {
+) : ViewModel() {
 
     private val searchQuery = MutableStateFlow("")
 
@@ -44,7 +45,7 @@ internal class SongsSearchPresenter(
             isPlaying = playbackState.isPlaying,
         )
     }.stateIn(
-        scope = scope,
+        scope = viewModelScope,
         started = SharingStarted.Eagerly,
         initialValue = SongsSearchUiState()
     )
@@ -54,7 +55,7 @@ internal class SongsSearchPresenter(
     }
 
     fun playSong(id: Long) {
-        scope.launch {
+        viewModelScope.launch {
             if (playbackController.inQueue(id)) {
                 songRepository.getSongById(id).firstOrNull()?.let { song ->
                     playbackController.play(song)
