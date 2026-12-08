@@ -8,12 +8,12 @@ import ua.kucher.player.artist.detail.ArtistDetailPresenter
 import ua.kucher.player.artist.list.ArtistListPresenter
 import ua.kucher.player.artist.search.ArtistSearchPresenter
 import ua.kucher.player.home.HomePresenter
+import ua.kucher.player.musicplayer.MusicPlayerPresenter
 import ua.kucher.player.setting.SettingPresenter
 import ua.kucher.player.song.allsongs.AllSongPresenter
 import ua.kucher.player.song.favorite.FavoriteSongPresenter
 import ua.kucher.player.song.menu.SongMenuPresenter
 import ua.kucher.player.song.search.SongsSearchPresenter
-import ua.kucher.player.songplayer.MusicPlayerPresenter
 
 internal val presenterModule = module {
 

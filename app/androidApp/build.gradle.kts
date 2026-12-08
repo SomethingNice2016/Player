@@ -9,8 +9,11 @@ plugins {
 
 android {
     namespace = "ua.kucher.player.android"
-    compileSdk = libs.versions.androidSdkCompiled.get().toInt()
-
+    compileSdk {
+        version = release(libs.versions.androidSdkCompiled.get().toInt()) {
+            minorApiLevel = libs.versions.androidSdkCompiledMinorApiLevel.get().toInt()
+        }
+    }
     defaultConfig {
         minSdk = libs.versions.androidSdkMin.get().toInt()
         targetSdk = libs.versions.androidSdkTarget.get().toInt()

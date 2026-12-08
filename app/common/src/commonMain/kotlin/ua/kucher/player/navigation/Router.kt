@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateList
 
 @Composable
 internal inline fun <reified T : Route> rememberRouter(
@@ -47,13 +48,11 @@ internal class Router<T : Route> private constructor(
 
     private val entries = LinkedHashMap<String, BackStackEntry<T>>()
 
-    private val _backStack = mutableStateListOf<T>()
-
     val backStack: List<T>
-        get() = _backStack
+        field: SnapshotStateList<T> = mutableStateListOf<T>()
 
     val currentRoute: T
-        get() = _backStack.last()
+        get() = backStack.last()
 
     init {
         val routes = restoredRoutes ?: listOf(startRoute())
@@ -68,14 +67,14 @@ internal class Router<T : Route> private constructor(
     }
 
     fun navigateBack() {
-        if (_backStack.size <= 1)
+        if (backStack.size <= 1)
             reset(startRoute())
         else
             removeLastEntry()
     }
 
     fun clear() {
-        while (_backStack.isNotEmpty()) {
+        while (backStack.isNotEmpty()) {
             removeLastEntry()
         }
     }
@@ -87,16 +86,16 @@ internal class Router<T : Route> private constructor(
 
     private fun pushInternal(route: T) {
         entries[route.id] = BackStackEntry(route)
-        _backStack.add(route)
+        backStack.add(route)
     }
 
     private fun removeEntry(index: Int) {
-        val route = _backStack.removeAt(index)
+        val route = backStack.removeAt(index)
         entries.remove(route.id)?.close()
     }
 
     private fun removeLastEntry() {
-        val route = _backStack.removeAt(_backStack.lastIndex)
+        val route = backStack.removeAt(backStack.lastIndex)
         entries.remove(route.id)?.close()
     }
 }

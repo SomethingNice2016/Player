@@ -7,9 +7,12 @@ plugins {
 kotlin {
     android {
         namespace = "ua.kucher.player.entity"
-        compileSdk = libs.versions.androidSdkCompiled.get().toInt()
+        compileSdk {
+            version = release(libs.versions.androidSdkCompiled.get().toInt()) {
+                minorApiLevel = libs.versions.androidSdkCompiledMinorApiLevel.get().toInt()
+            }
+        }
         minSdk = libs.versions.androidSdkMin.get().toInt()
-
         withHostTestBuilder {
         }
 

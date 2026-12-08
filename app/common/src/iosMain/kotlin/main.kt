@@ -10,11 +10,13 @@ import platform.UIKit.setStatusBarStyle
 import ua.kucher.player.App
 import ua.kucher.player.mainModule
 
-fun MainViewController(): UIViewController = ComposeUIViewController {
+fun MainViewController(): UIViewController {
     startKoin {
         modules(mainModule)
     }
-    App()
+    return ComposeUIViewController {
+        App()
+    }
 }
 
 @Composable

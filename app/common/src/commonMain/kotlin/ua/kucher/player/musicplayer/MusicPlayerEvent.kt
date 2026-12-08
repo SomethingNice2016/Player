@@ -1,4 +1,4 @@
-package ua.kucher.player.songplayer
+package ua.kucher.player.musicplayer
 
 internal sealed interface MusicPlayerEvent {
     data object CollapsePlayer : MusicPlayerEvent
