@@ -1,4 +1,4 @@
-package ua.kucher.player.songplayer
+package ua.kucher.player.musicplayer
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel

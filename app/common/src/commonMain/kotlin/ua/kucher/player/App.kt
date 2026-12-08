@@ -12,13 +12,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import ua.kucher.player.core.ui.backhandler.PlatformBackHandler
+import ua.kucher.player.musicplayer.MusicPlayerPresenter
+import ua.kucher.player.musicplayer.MusicPlayerRoute
 import ua.kucher.player.navigation.AppRoute
 import ua.kucher.player.navigation.AppRouter
 import ua.kucher.player.navigation.PlayerNavDisplay
 import ua.kucher.player.navigation.menuItems
 import ua.kucher.player.navigation.rememberRouter
-import ua.kucher.player.songplayer.MusicPlayerPresenter
-import ua.kucher.player.songplayer.MusicPlayerRoute
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.bottombar.BottomBar
 import ua.kucher.player.theme.extensions.koinPresenter

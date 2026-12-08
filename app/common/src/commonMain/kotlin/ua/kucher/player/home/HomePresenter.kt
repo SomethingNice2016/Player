@@ -71,12 +71,12 @@ internal class HomePresenter(
     )
 
     fun playSong(id: Long) {
-        playbackController.play(
-            playlist = songs.value,
-            item = songs.value.findLast { song ->
-                song.id == id
-            } ?: return
-        )
+        songs.value.findLast { song -> song.id == id }?.let { song ->
+            playbackController.play(
+                playlist = songs.value,
+                item = song
+            )
+        }
     }
 
     fun refresh() {

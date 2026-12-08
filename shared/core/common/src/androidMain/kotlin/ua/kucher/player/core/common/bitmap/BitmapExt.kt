@@ -15,8 +15,11 @@ fun Bitmap.cropToSquare(): Bitmap {
     return Bitmap.createBitmap(this, x, y, size, size)
 }
 
-fun Bitmap.toByteArray(format: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG): ByteArray {
+fun Bitmap.toByteArray(
+    format: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG,
+    quality: Int = 90
+): ByteArray {
     val stream = ByteArrayOutputStream()
-    compress(format, 90, stream)
+    compress(format, quality, stream)
     return stream.toByteArray()
 }

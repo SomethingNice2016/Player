@@ -33,11 +33,8 @@ internal class AndroidPlaybackController : PlaybackController, DefaultLifecycleO
             field = value
         }
 
-    private val _state: MutableStateFlow<PlaybackState> =
-        MutableStateFlow(PlaybackState())
-
     override val state: StateFlow<PlaybackState>
-        get() = _state
+        field: MutableStateFlow<PlaybackState> = MutableStateFlow(PlaybackState())
 
     private val playerListener = object : Player.Listener {
 
@@ -147,7 +144,7 @@ internal class AndroidPlaybackController : PlaybackController, DefaultLifecycleO
 
     override fun seekToPosition(position: Long) = withController {
         seekTo(position)
-        _state.update { value -> value.copy(progress = currentPosition) }
+        state.update { value -> value.copy(progress = currentPosition) }
     }
 
     override fun setShuffleMode(isShuffle: Boolean) {
@@ -200,7 +197,7 @@ internal class AndroidPlaybackController : PlaybackController, DefaultLifecycleO
 
     private fun syncState() {
         val nonNullController = controller ?: run {
-            _state.update {
+            this@AndroidPlaybackController.state.update {
                 PlaybackState(
                     currentItemId = null,
                     currentItemAlbumId = null,
@@ -215,7 +212,7 @@ internal class AndroidPlaybackController : PlaybackController, DefaultLifecycleO
             return
         }
 
-        _state.update {
+        state.update {
             PlaybackState(
                 currentItemId = nonNullController.currentMediaItem?.mediaId?.toLongOrNull(),
                 currentItemAlbumId = nonNullController.currentMediaItem?.albumId,
@@ -244,7 +241,7 @@ internal class AndroidPlaybackController : PlaybackController, DefaultLifecycleO
                     break
                 }
 
-                _state.update { value ->
+                state.update { value ->
                     value.copy(progress = controller.currentPosition)
                 }
 

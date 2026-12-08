@@ -1,4 +1,4 @@
-package ua.kucher.player.songplayer
+package ua.kucher.player.musicplayer
 
 import androidx.compose.runtime.Immutable
 import ua.kucher.player.common.SongUi

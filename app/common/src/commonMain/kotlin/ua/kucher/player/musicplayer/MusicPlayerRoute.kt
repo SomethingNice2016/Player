@@ -1,4 +1,4 @@
-package ua.kucher.player.songplayer
+package ua.kucher.player.musicplayer
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween

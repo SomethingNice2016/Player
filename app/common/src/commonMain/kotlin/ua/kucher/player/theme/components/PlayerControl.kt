@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -162,11 +163,13 @@ internal fun PlayerControl(
         Spacer(modifier = Modifier.height(PlayerTheme.dimens.dimens32Px))
 
         Slider(
+            state = rememberSliderState(
+                value = sliderValue,
+                trackRange = 0F..duration.div(DIVIDER).toFloat(),
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(PlayerTheme.dimens.dimens16Px),
-            value = sliderValue,
-            valueRange = 0F..duration.div(DIVIDER).toFloat(),
             onValueChange = { newValue ->
                 isDragging = true
                 dragValue = newValue
