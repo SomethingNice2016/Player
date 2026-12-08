@@ -1,17 +1,18 @@
 package ua.kucher.player.album.list
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import ua.kucher.player.common.toUi
-import ua.kucher.player.core.ui.presenter.Presenter
 import ua.kucher.player.data.albun.AlbumRepository
 
-internal class AlbumListPresenter(
+internal class AlbumListViewModel(
     private val albumRepository: AlbumRepository,
-) : Presenter() {
+) : ViewModel() {
 
     private val isRefreshing = MutableStateFlow(false)
 
@@ -26,13 +27,13 @@ internal class AlbumListPresenter(
             }
         )
     }.stateIn(
-        scope = scope,
+        scope = viewModelScope,
         started = SharingStarted.Eagerly,
         initialValue = AlbumListUiState()
     )
 
     fun refresh() {
-        scope.launch {
+        viewModelScope.launch {
             isRefreshing.value = true
             albumRepository.fetchAlbums()
             isRefreshing.value = false

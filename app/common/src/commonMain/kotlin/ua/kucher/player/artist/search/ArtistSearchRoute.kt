@@ -9,14 +9,14 @@ import ua.kucher.player.navigation.navigateToArtist
 @Composable
 internal fun ArtistSearchRoute(
     router: AppRouter,
-    presenter: ArtistSearchPresenter
+    viewModel: ArtistSearchViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     ArtistSearchScreen(
         uiState = uiState,
-        onSearch = presenter::search,
+        onSearch = viewModel::search,
         onBackClick = router::navigateBack,
         onArtistClick = router::navigateToArtist,
         onMenuClick = { id ->

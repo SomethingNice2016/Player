@@ -16,10 +16,10 @@ import ua.kucher.player.song.menu.SongMenuRoute
 @Composable
 internal fun AllSongRoute(
     router: AppRouter,
-    presenter: AllSongPresenter
+    viewModel: AllSongViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     var showSongMenu by remember {
         mutableStateOf(false)
@@ -32,10 +32,10 @@ internal fun AllSongRoute(
     AllSongScreen(
         uiState = uiState,
         onSongClick = { id ->
-            presenter.playSong(id)
+            viewModel.playSong(id)
         },
         onRefresh = {
-            presenter.refresh()
+            viewModel.refresh()
         },
         onSearch = {
             router.navigateToSongSearch()

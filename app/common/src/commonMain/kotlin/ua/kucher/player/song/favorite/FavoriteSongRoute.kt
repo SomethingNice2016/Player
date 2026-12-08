@@ -14,10 +14,10 @@ import ua.kucher.player.song.menu.SongMenuRoute
 @Composable
 internal fun FavoriteSongRoute(
     router: AppRouter,
-    presenter: FavoriteSongPresenter
+    viewModel: FavoriteSongViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     var showSongMenu by remember {
         mutableStateOf(false)
@@ -30,10 +30,10 @@ internal fun FavoriteSongRoute(
     FavoriteSongScreen(
         uiState = uiState,
         onSongClick = { id ->
-            presenter.playSong(id)
+            viewModel.playSong(id)
         },
         onRefresh = {
-            presenter.refresh()
+            viewModel.refresh()
         },
         onBackClick = {
             router.navigateBack()

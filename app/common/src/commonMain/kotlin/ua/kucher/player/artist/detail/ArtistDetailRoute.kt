@@ -6,6 +6,6 @@ import ua.kucher.player.navigation.AppRouter
 @Composable
 internal fun ArtistDetailRoute(
     router: AppRouter,
-    presenter: ArtistDetailPresenter
+    viewModel: ArtistDetailViewModel
 ) {
 }

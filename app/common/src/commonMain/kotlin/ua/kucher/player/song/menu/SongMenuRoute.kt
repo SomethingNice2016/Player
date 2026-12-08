@@ -3,7 +3,8 @@ package ua.kucher.player.song.menu
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -11,12 +12,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import ua.kucher.player.navigation.AppRouter
 import ua.kucher.player.navigation.navigateToAlbum
 import ua.kucher.player.navigation.navigateToArtist
 import ua.kucher.player.theme.PlayerTheme
-import ua.kucher.player.theme.extensions.koinLocalPresenter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,13 +32,13 @@ internal fun SongMenuRoute(
 
     if (!showSongMenu) return
 
-    val presenter: SongMenuPresenter = koinLocalPresenter {
+    val viewModel: SongMenuViewModel = koinViewModel() {
         parametersOf(songId)
     }
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     val scope = rememberCoroutineScope()
 
@@ -61,13 +62,13 @@ internal fun SongMenuRoute(
                 showArtistItem = showArtistItem,
                 showAlbumsItem = showAlbumsItem,
                 onBackClick = ::dismiss,
-                setFavoriteState = presenter::setFavoriteState,
+                setFavoriteState = viewModel::setFavoriteState,
                 onPlayNextClick = {
-                    presenter.playNext()
+                    viewModel.playNext()
                     dismiss()
                 },
                 onShareClick = {
-                    presenter.share()
+                    viewModel.share()
                 },
                 goToArtist = {
                     uiState.artistId?.let { artistId ->

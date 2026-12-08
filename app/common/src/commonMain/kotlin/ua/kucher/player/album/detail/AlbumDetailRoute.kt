@@ -13,10 +13,10 @@ import ua.kucher.player.song.menu.SongMenuRoute
 @Composable
 internal fun AlbumDetailRoute(
     router: AppRouter,
-    presenter: AlbumDetailPresenter
+    viewModel: AlbumDetailViewModel
 ) {
 
-    val uiState by presenter.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     var showSongMenu by remember {
         mutableStateOf(false)
@@ -29,8 +29,8 @@ internal fun AlbumDetailRoute(
     AlbumDetailScreen(
         uiState = uiState,
         onBackClick = router::navigateBack,
-        onSongClick = presenter::play,
-        onPlayClick = presenter::play,
+        onSongClick = viewModel::play,
+        onPlayClick = viewModel::play,
         onMenuClick = { songId ->
             selectedSongId = songId
             showSongMenu = true
