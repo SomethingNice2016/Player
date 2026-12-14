@@ -1,3 +1,4 @@
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,11 +10,13 @@ plugins {
 
 android {
     namespace = "ua.kucher.player.android"
+
     compileSdk {
         version = release(libs.versions.androidSdkCompiled.get().toInt()) {
             minorApiLevel = libs.versions.androidSdkCompiledMinorApiLevel.get().toInt()
         }
     }
+
     defaultConfig {
         minSdk = libs.versions.androidSdkMin.get().toInt()
         targetSdk = libs.versions.androidSdkTarget.get().toInt()
@@ -28,12 +31,12 @@ android {
     }
 
     signingConfigs {
-//        create("release") {
-//            keyAlias = ""
-//            keyPassword = ""
-//            storeFile = file("")
-//            storePassword = ""
-//        }
+        // create("release") {
+        //     keyAlias = ""
+        //     keyPassword = ""
+        //     storeFile = file("")
+        //     storePassword = ""
+        // }
     }
 
     flavorDimensions.add("type")
@@ -50,6 +53,7 @@ android {
                 "proguard-rules.pro"
             )
         }
+
         release {
             isDebuggable = false
             isMinifyEnabled = true
@@ -61,23 +65,24 @@ android {
                 "proguard-rules.pro"
             )
         }
-        lint {
-            baseline = file("lint-baseline.xml")
-        }
-        buildFeatures {
-            buildConfig = true
-        }
+    }
+
+    lint {
+        baseline = file("lint-baseline.xml")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
 kotlin {
-    compilerOptions { jvmTarget.set(JvmTarget.JVM_21) }
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+    }
 }
 
-
-
 dependencies {
-//    debugImplementation(libs.leakcanary)
     implementation(kotlin("reflect"))
     implementation(libs.androidx.startup.runtime)
     implementation(libs.androidx.activityCompose)
