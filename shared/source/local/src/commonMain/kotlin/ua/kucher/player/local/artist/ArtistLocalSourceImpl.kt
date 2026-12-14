@@ -25,7 +25,7 @@ internal class ArtistLocalSourceImpl(
         }
 
     override fun searchArtistsByName(name: String): Flow<List<Artist>> =
-        artistDao.searchArtistByName(name).map { artists ->
+        artistDao.searchArtistByName(name.trim()).map { artists ->
             artists.map(ArtistEntity::toDomain)
         }
 

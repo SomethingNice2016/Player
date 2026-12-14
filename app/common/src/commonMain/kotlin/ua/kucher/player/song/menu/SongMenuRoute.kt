@@ -12,7 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.launch
-import org.koin.compose.viewmodel.koinViewModel
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import ua.kucher.player.navigation.AppRouter
 import ua.kucher.player.navigation.navigateToAlbum
@@ -32,7 +32,7 @@ internal fun SongMenuRoute(
 
     if (!showSongMenu) return
 
-    val viewModel: SongMenuViewModel = koinViewModel() {
+    val viewModel: SongMenuViewModel = koinInject {
         parametersOf(songId)
     }
 

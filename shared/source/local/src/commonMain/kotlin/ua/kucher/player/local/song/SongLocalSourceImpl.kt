@@ -1,6 +1,5 @@
 package ua.kucher.player.local.song
 
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -19,7 +18,6 @@ import ua.kucher.player.local.song.entity.SongWithArtwork
 import ua.kucher.player.local.song.entity.toDomain
 
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class SongLocalSourceImpl(
     private val artworkCache: ArtworkCache,
     private val localStorageSource: LocalStorageSource,
@@ -63,7 +61,7 @@ internal class SongLocalSourceImpl(
         }
 
     override fun searchSongsByTitle(title: String): Flow<List<Song>> =
-        songDao.searchSongsByTitle(title).map { entities ->
+        songDao.searchSongsByTitle(title.trim()).map { entities ->
             entities.map(SongDto::toDomain)
         }
 
