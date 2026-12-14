@@ -28,7 +28,7 @@ internal class AlbumLocalSourceImpl(
         }
 
     override fun searchAlbumsByTitle(title: String): Flow<List<Album>> =
-        albumDao.searchAlbumsByTitle(title).map { entities ->
+        albumDao.searchAlbumsByTitle(title.trim()).map { entities ->
             entities.map(AlbumDto::toDomain)
         }
 
