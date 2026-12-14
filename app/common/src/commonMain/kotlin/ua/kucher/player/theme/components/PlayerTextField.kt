@@ -1,96 +1,122 @@
+
 package ua.kucher.player.theme.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import kotlinx.coroutines.flow.distinctUntilChanged
 import org.jetbrains.compose.resources.vectorResource
 import player.app.common.generated.resources.Res
 import player.app.common.generated.resources.ic_search
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.items.PlayerMenuIconButton
 
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerTextField(
     modifier: Modifier = Modifier,
     textValue: String,
     onNewText: (String) -> Unit,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
     hint: String = "",
     leadingIcon: (@Composable () -> Unit)? = null
 ) {
+    val state = rememberTextFieldState(
+        initialText = textValue
+    )
 
     val interactionSource = remember {
         MutableInteractionSource()
     }
 
+    val currentTextValue = rememberUpdatedState(textValue)
+    val currentOnNewText = rememberUpdatedState(onNewText)
+
+    LaunchedEffect(textValue) {
+        if (state.text.toString() != textValue) {
+            state.setTextAndPlaceCursorAtEnd(textValue)
+        }
+    }
+
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .distinctUntilChanged()
+            .collect { newText ->
+                if (newText != currentTextValue.value) {
+                    currentOnNewText.value(newText)
+                }
+            }
+    }
+
+    val colors = OutlinedTextFieldDefaults.colors(
+        focusedBorderColor = Color.Transparent,
+        unfocusedBorderColor = Color.Transparent,
+        focusedContainerColor = PlayerTheme.colorScheme.rippleColor,
+        unfocusedContainerColor = PlayerTheme.colorScheme.rippleColor,
+    )
+
+    val lineLimits = TextFieldLineLimits.SingleLine
+
     BasicTextField(
-        value = textValue,
-        onValueChange = onNewText,
+        state = state,
         modifier = modifier,
-        singleLine = true,
+        enabled = true,
+        lineLimits = lineLimits,
         cursorBrush = SolidColor(PlayerTheme.colorScheme.primaryTextColor),
         textStyle = PlayerTheme.typography.largeBody.copy(
             color = PlayerTheme.colorScheme.primaryTextColor
         ),
         keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
+        onKeyboardAction = onKeyboardAction,
         interactionSource = interactionSource,
-        decorationBox = { innerTextField ->
-            OutlinedTextFieldDefaults.DecorationBox(
-                value = textValue,
-                innerTextField = innerTextField,
-                enabled = true,
-                singleLine = true,
-                visualTransformation = VisualTransformation.None,
-                interactionSource = interactionSource,
-                leadingIcon = leadingIcon,
-                placeholder = {
-                    Text(
-                        text = hint,
-                        style = PlayerTheme.typography.largeBody,
-                        color = PlayerTheme.colorScheme.secondaryTextColor,
-                    )
-                },
-                contentPadding = PaddingValues(
-                    horizontal = PlayerTheme.dimens.dimens12Px,
-                    vertical = PlayerTheme.dimens.dimens6Px,
-                ),
-                container = {
-                    OutlinedTextFieldDefaults.Container(
-                        enabled = true,
-                        isError = false,
-                        interactionSource = interactionSource,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color.Transparent,
-                            unfocusedBorderColor = Color.Transparent,
-                            focusedContainerColor =
-                                PlayerTheme.colorScheme.rippleColor,
-                            unfocusedContainerColor =
-                                PlayerTheme.colorScheme.rippleColor,
-                        ),
-                        shape = RoundedCornerShape(
-                            PlayerTheme.dimens.dimens16Px
-                        ),
-                    )
-                }
-            )
-        }
+        decorator = OutlinedTextFieldDefaults.decorator(
+            state = state,
+            enabled = true,
+            lineLimits = lineLimits,
+            outputTransformation = null,
+            interactionSource = interactionSource,
+            placeholder = {
+                Text(
+                    text = hint,
+                    style = PlayerTheme.typography.largeBody,
+                    color = PlayerTheme.colorScheme.secondaryTextColor,
+                )
+            },
+            leadingIcon = leadingIcon,
+            contentPadding = PaddingValues(
+                horizontal = PlayerTheme.dimens.dimens12Px,
+                vertical = PlayerTheme.dimens.dimens6Px,
+            ),
+            colors = colors,
+            container = {
+                OutlinedTextFieldDefaults.Container(
+                    enabled = true,
+                    isError = false,
+                    interactionSource = interactionSource,
+                    colors = colors,
+                    shape = RoundedCornerShape(
+                        PlayerTheme.dimens.dimens16Px
+                    ),
+                )
+            }
+        )
     )
 }
 
