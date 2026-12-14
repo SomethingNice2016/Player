@@ -17,16 +17,9 @@
             column="17" />
     </issue>
 
-    <issue id="GradleDependency"
-        message="A newer version of com.google.firebase:firebase-bom than 35.2.0 is available: 35.3.0"
-        errorLine1="firebase = &quot;35.2.0&quot;" errorLine2="           ~~~~~~~~">
-        <location file="$HOME/IdeaProjects/Player/gradle/libs.versions.toml" line="34"
-            column="12" />
-    </issue>
-
     <issue id="NewerVersionAvailable"
         message="A newer version of co.touchlab:kermit than 2.2.0 is available: 2.2.1"
-        errorLine1="kermit = &quot;2.2.0&quot;" errorLine2="         ~~~~~~~">
+        errorLine1="kermit = &quot;2.2.1&quot;" errorLine2="         ~~~~~~~">
         <location file="$HOME/IdeaProjects/Player/gradle/libs.versions.toml" line="10"
             column="10" />
     </issue>
