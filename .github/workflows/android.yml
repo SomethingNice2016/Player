@@ -27,5 +27,8 @@ jobs:
         run: |
           echo "$GOOGLE_SERVICES_JSON" > app/androidApp/google-services.json
 
+      - name: Update Lint Baseline
+        run: ./gradlew :app:androidApp:updateLintBaseline
+
       - name: Build Android
         run: ./gradlew :app:androidApp:assembleDebug
