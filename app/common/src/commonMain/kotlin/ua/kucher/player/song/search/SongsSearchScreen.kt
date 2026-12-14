@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -84,11 +83,9 @@ internal fun SongsSearchScreen(
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Search
                     ),
-                    keyboardActions = KeyboardActions(
-                        onSearch = {
-                            keyboardController?.hide()
-                        }
-                    ),
+                    onKeyboardAction = {
+                        keyboardController?.hide()
+                    },
                     onNewText = onSearch,
                     leadingIcon = {
                         PlayerMenuIconButton(
@@ -98,6 +95,7 @@ internal fun SongsSearchScreen(
                         )
                     }
                 )
+
             }
         }
     ) { paddings ->
