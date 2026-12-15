@@ -1,0 +1,8 @@
+product: ios/app
+
+dependencies:
+  - //app/common
+  - $compose.ui
+
+settings:
+  compose: enabled

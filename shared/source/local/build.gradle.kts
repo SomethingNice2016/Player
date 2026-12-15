@@ -53,7 +53,7 @@ kotlin {
                 implementation(libs.androidx.room.runtime)
 
                 //Project modules
-                implementation(projects.shared.core.common)
+//                implementation(projects.shared.core.common)
                 implementation(projects.shared.entity)
             }
         }

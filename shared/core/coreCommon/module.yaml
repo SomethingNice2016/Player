@@ -1,0 +1,31 @@
+product:
+  type: kmp/lib
+  platforms:
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+dependencies:
+  - $libs.kotlinx.coroutines.core: exported
+  - $libs.kotlinx.datetime: exported
+  - $libs.kotlin.stdlib: exported
+  - $libs.paging.common: exported
+  - $libs.kermit: exported
+  - $libs.okio: exported
+
+dependencies@android:
+  - $libs.androidx.ktx.core: exported
+  - $libs.kotlinx.coroutines.android: exported
+  - $kotlin.reflect: exported
+
+settings:
+  android:
+    namespace: ua.kucher.player.core.coreCommon
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 26
+  jvm:
+    jdk:
+      version: 21
+    release: 21

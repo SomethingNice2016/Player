@@ -1,0 +1,55 @@
+product:
+  type: kmp/lib
+  platforms:
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+dependencies:
+  - $libs.koin.core
+  - $libs.androidx.room.paging
+  - $libs.androidx.room.runtime
+
+  # Project modules
+  - //shared/core/coreCommon
+  - //shared/entity
+
+dependencies@android:
+  - $libs.koin.android
+  - $libs.androidx.room.sqlite.wrapper
+
+settings:
+  android:
+    namespace: ua.kucher.player.local
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 26
+  jvm:
+    jdk:
+      version: 21
+    release: 21
+
+settings@android:
+  kotlin:
+    ksp:
+      processors:
+        - $libs.androidx.room.compiler
+      processorOptions:
+        room.schemaLocation: ./schemas@android
+
+settings@iosArm64:
+  kotlin:
+    ksp:
+      processors:
+        - $libs.androidx.room.compiler
+      processorOptions:
+        room.schemaLocation: ./schemas@iosArm64
+
+settings@iosSimulatorArm64:
+  kotlin:
+    ksp:
+      processors:
+        - $libs.androidx.room.compiler
+      processorOptions:
+        room.schemaLocation: ./schemas@iosSimulatorArm64

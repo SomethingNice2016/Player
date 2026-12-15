@@ -1,0 +1,53 @@
+product: android/app
+
+dependencies:
+  # Kotlin reflection
+  - $kotlin.reflect
+
+  # AndroidX
+  - $libs.androidx.startup.runtime
+  - $libs.androidx.activityCompose
+  - $libs.androidx.ktx.core
+
+  # Firebase
+  - bom: $libs.firebase.bom
+  - $libs.firebase.crashlytics
+
+  # Project modules
+  - //app/common
+  - //shared/entity
+  - //shared/data
+
+settings:
+  
+  android:
+    namespace: ua.kucher.player.android
+    applicationId: ua.kucher.player.android
+
+    resourcePackaging:
+      excludes:
+        - commonMain/default/**
+        - META-INF/kotlin-project-structure-metadata.json
+
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+
+    minSdk: 26
+    targetSdk: 37
+
+    versionCode: 1
+    versionName: "1.0.0"
+
+  kotlin:
+    version: 2.5.0
+
+  jvm:
+    jdk:
+      version: 21
+    release: 21
+
+  compose:
+    enabled: true
+    version: 1.13.0
+

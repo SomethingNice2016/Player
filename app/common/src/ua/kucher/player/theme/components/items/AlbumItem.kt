@@ -1,0 +1,140 @@
+package ua.kucher.player.theme.components.items
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import coil3.compose.SubcomposeAsyncImage
+import common.generated.resources.Res
+import common.generated.resources.album_item_description
+import common.generated.resources.ic_album
+import common.generated.resources.ic_options
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+import ua.kucher.player.theme.PlayerTheme
+import ua.kucher.player.theme.extensions.rememberImageRequest
+import ua.kucher.player.theme.extensions.toPx
+
+@Composable
+internal fun AlbumItem(
+    modifier: Modifier = Modifier,
+    title: String,
+    artist: String,
+    numberOfSongs: Int,
+    artwork: String?,
+    onClick: () -> Unit,
+    onMenuClick: () -> Unit
+) {
+
+    val artworkSize = PlayerTheme.dimens.songIconSize
+
+    Row(
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .padding(
+                top = PlayerTheme.dimens.dimens8Px,
+                bottom = PlayerTheme.dimens.dimens8Px,
+                start = PlayerTheme.dimens.dimens16Px
+            )
+            .height(IntrinsicSize.Min),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        val artworkSizePx = artworkSize.toPx()
+
+        SubcomposeAsyncImage(
+            modifier = Modifier
+                .size(artworkSize)
+                .clip(PlayerTheme.shapes.radius4Px)
+                .background(PlayerTheme.colorScheme.rippleColor),
+            model = rememberImageRequest(
+                model = artwork,
+                height = artworkSizePx,
+                width = artworkSizePx
+            ),
+            contentDescription = title,
+            contentScale = ContentScale.Crop,
+            error = {
+                Image(
+                    painter = painterResource(Res.drawable.ic_album),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(PlayerTheme.dimens.dimens10Px)
+                )
+            },
+        )
+
+        Spacer(modifier = Modifier.width(PlayerTheme.dimens.dimens16Px))
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .align(Alignment.CenterVertically),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = title,
+                color = PlayerTheme.colorScheme.primaryTextColor,
+                style = PlayerTheme.typography.mediumBody,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(PlayerTheme.dimens.dimens2Px))
+
+            Text(
+                text = stringResource(Res.string.album_item_description, artist, numberOfSongs),
+                color = PlayerTheme.colorScheme.secondaryTextColor,
+                style = PlayerTheme.typography.smallBody,
+                maxLines = 1,
+                overflow = TextOverflow.MiddleEllipsis
+            )
+        }
+
+        Icon(
+            modifier = Modifier
+                .clip(CircleShape)
+                .clickable(onClick = onMenuClick)
+                .size(PlayerTheme.dimens.menuIconSize)
+                .padding(PlayerTheme.dimens.dimens12Px),
+            imageVector = vectorResource(Res.drawable.ic_options),
+            contentDescription = null,
+            tint = PlayerTheme.colorScheme.iconsMain
+        )
+    }
+}
+
+@Preview
+@Composable
+internal fun AlbumItemPreview() {
+    AlbumItem(
+        modifier = Modifier.background(PlayerTheme.colorScheme.primaryBackground),
+        title = "Never fade away",
+        artist = "SAMURAI",
+        artwork = "",
+        numberOfSongs = 4,
+        onClick = {},
+        onMenuClick = {}
+    )
+}

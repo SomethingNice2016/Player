@@ -1,0 +1,9 @@
+modules:
+  - app/androidApp
+  - app/common
+  - app/iosApp
+  - shared/core/coreCommon
+  - shared/core/ui
+  - shared/data
+  - shared/entity
+  - shared/source/local

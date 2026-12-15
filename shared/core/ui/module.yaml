@@ -1,0 +1,50 @@
+product:
+  type: kmp/lib
+  platforms:
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+dependencies:
+  # Compose Multiplatform
+  - $libs.compose.runtime: exported
+  - $libs.compose.ui: exported
+  - $libs.compose.foundation: exported
+  - $libs.compose.resources: exported
+  - $libs.compose.ui.tooling.preview: exported
+  - $libs.compose.material3: exported
+
+  # Kotlin
+  - $libs.kotlinx.coroutines.core: exported
+  - $libs.kotlin.stdlib: exported
+
+  # Internal dependency
+  - $libs.kermit
+
+dependencies@android:
+  - $libs.androidx.constraintlayout.compose: exported
+  - $libs.androidx.activityCompose: exported
+  - $libs.kotlinx.coroutines.android: exported
+  - $libs.androidx.ktx.core: exported
+
+  # androidRuntimeClasspath
+  - $libs.compose.ui.tooling: runtime-only
+
+settings:
+  android:
+    namespace: ua.kucher.player.core.ui
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 26
+
+  compose:
+    enabled: true
+    version: 1.13.0
+
+  kotlin:
+    version: 2.5.0
+  jvm:
+    jdk:
+      version: 21
+    release: 21

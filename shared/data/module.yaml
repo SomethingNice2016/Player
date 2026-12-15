@@ -1,0 +1,26 @@
+product:
+  type: kmp/lib
+  platforms:
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+dependencies:
+  - $libs.koin.core
+
+  # Project modules
+  - ../entity
+  - ../source/local
+  - ../core/coreCommon
+
+settings:
+  android:
+    namespace: ua.kucher.player.data
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 26
+  jvm:
+    jdk:
+      version: 21
+    release: 21

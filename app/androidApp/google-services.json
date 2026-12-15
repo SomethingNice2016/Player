@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481746640508",
+    "project_id": "player-d8c82",
+    "storage_bucket": "player-d8c82.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481746640508:android:c2866549a97566caf233f9",
+        "android_client_info": {
+          "package_name": "ua.kucher.player.android"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALlyuQB9B7AgoYxhPiEHuX5JYC59G1B40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

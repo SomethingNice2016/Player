@@ -1,0 +1,67 @@
+product:
+  type: kmp/lib
+  platforms:
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+dependencies:
+  # Compose Resources
+  - $libs.compose.resources: exported
+
+  # Navigation and Serialization
+  - $libs.compose.nav3
+  - $libs.kotlinx.serialization.json
+
+  # Koin
+  - $libs.koin.core: exported
+  - $libs.koin.compose.core: exported
+  - $libs.koin.viewModel.compose: exported
+  - $libs.koin.viewModel: exported
+
+  # Image loader
+  - $libs.coil.compose
+
+  # Project modules
+  - //shared/data
+  - //shared/entity
+  - //shared/core/ui
+  - //shared/core/coreCommon
+
+dependencies@android:
+  - $libs.androidx.startup.runtime
+  - $libs.coil.http
+
+  # WorkManager and Koin Android
+  - $libs.androidx.workmanager: exported
+  - $libs.koin.android: exported
+
+  # Media3
+  - $libs.androidx.media.exoplayer.core
+  - $libs.androidx.media.session
+  - $libs.androidx.media.cast
+  - $libs.androidx.media.ui
+
+  # Compose UI tooling (androidRuntimeClasspath)
+  - $libs.compose.ui.tooling: runtime-only
+
+settings:
+  android:
+    namespace: ua.kucher.player
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 26
+
+  compose:
+    enabled: true
+    version: 1.13.0
+
+  kotlin:
+    version: 2.5.0
+    serialization: enabled
+
+  jvm:
+    jdk:
+      version: 21
+    release: 21
