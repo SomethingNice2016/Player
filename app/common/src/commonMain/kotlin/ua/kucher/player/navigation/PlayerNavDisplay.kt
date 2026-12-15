@@ -18,7 +18,7 @@ import ua.kucher.player.song.allsongs.AllSongRoute
 import ua.kucher.player.song.favorite.FavoriteSongRoute
 import ua.kucher.player.song.search.SongsSearchRoute
 
-@Composable
+@Composable 
 internal fun PlayerNavDisplay(
     modifier: Modifier = Modifier,
     router: AppRouter,

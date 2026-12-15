@@ -23,8 +23,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -78,9 +78,18 @@ internal fun PlayerControl(
 
     var isDragging by remember { mutableStateOf(false) }
 
-    var dragValue by remember { mutableFloatStateOf(0F) }
+    val sliderState = remember(duration) {
+        SliderState(
+            value = progress.div(DIVIDER).toFloat(),
+            trackRange = 0F..duration.div(DIVIDER).toFloat(),
+        )
+    }
 
-    val sliderValue = if (isDragging) dragValue else progress.div(DIVIDER).toFloat()
+    LaunchedEffect(progress, isDragging) {
+        if (!isDragging) {
+            sliderState.value = progress.div(DIVIDER).toFloat()
+        }
+    }
 
     val shuffleButtonColor = if (isShuffle)
         PlayerTheme.colorScheme.iconsMain
@@ -163,19 +172,16 @@ internal fun PlayerControl(
         Spacer(modifier = Modifier.height(PlayerTheme.dimens.dimens32Px))
 
         Slider(
-            state = SliderState(
-                value = sliderValue,
-                trackRange = 0F..duration.div(DIVIDER).toFloat(),
-            ),
+            state = sliderState,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(PlayerTheme.dimens.dimens16Px),
             onValueChange = { newValue ->
+                sliderState.value = newValue
                 isDragging = true
-                dragValue = newValue
             },
             onValueChangeFinished = {
-                onSeek(dragValue.toLong().times(DIVIDER))
+                onSeek(sliderState.value.toLong().times(DIVIDER))
                 isDragging = false
             },
             thumb = {

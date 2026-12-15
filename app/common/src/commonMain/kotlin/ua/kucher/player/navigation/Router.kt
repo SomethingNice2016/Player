@@ -60,7 +60,9 @@ internal class Router<T : Route> private constructor(
     }
 
     fun getEntry(route: T): BackStackEntry<T> =
-        entries.getValue(route.id)
+        entries.getOrPut(route.id) {
+            BackStackEntry(route)
+        }
 
     fun navigate(route: T) {
         pushInternal(route)
