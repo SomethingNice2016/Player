@@ -39,6 +39,7 @@ import ua.kucher.player.theme.extensions.BottomNavSpacer
 
 @Composable
 internal fun SettingScreen(
+    uiState: SettingUiState,
     onRateAppClick: () -> Unit,
     onSourceCodeClick: () -> Unit,
     onAboutClick: () -> Unit
@@ -130,6 +131,7 @@ private fun SettingScreenPreview() {
             .background(PlayerTheme.colorScheme.primaryBackground)
     ) {
         SettingScreen(
+            uiState = SettingUiState(),
             onRateAppClick = {},
             onSourceCodeClick = {},
             onAboutClick = {}

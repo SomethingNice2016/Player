@@ -51,6 +51,8 @@ kotlin {
                 implementation(libs.koin.core)
                 implementation(libs.androidx.room.paging)
                 implementation(libs.androidx.room.runtime)
+                implementation(libs.datastore.preferences)
+                implementation(libs.datastore)
 
                 //Project modules
                 implementation(projects.shared.core.common)

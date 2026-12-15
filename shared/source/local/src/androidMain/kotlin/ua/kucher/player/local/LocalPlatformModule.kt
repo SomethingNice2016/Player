@@ -7,4 +7,5 @@ internal actual val localPlatformModule = module {
     factory { getDatabaseBuilder(androidContext()) }
     single { LocalStorageSource(androidContext()) }
     single { ArtworkCache(androidContext()) }
+    single { createDataStore(androidContext()) }
 }

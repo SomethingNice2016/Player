@@ -91,7 +91,9 @@ internal val viewModelsModule = module {
     }
 
     viewModel {
-        SettingViewModel()
+        SettingViewModel(
+            settingsRepository = get()
+        )
     }
 
     viewModel { [songId: Long] ->
