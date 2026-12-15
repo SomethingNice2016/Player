@@ -9,6 +9,6 @@ import androidx.datastore.preferences.core.PreferencesFileSerializer
 internal fun createDataStore(context: Context): DataStore<Preferences> = createDataStore(
     storage = FileStorage(
         serializer = PreferencesFileSerializer,
-        produceFile = { context.filesDir.resolve(dataStoreFileName) }
+        produceFile = { context.applicationContext.filesDir.resolve(dataStoreFileName) }
     )
 )

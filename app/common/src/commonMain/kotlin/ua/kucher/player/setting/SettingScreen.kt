@@ -28,13 +28,16 @@ import player.app.common.generated.resources.Res
 import player.app.common.generated.resources.ic_about
 import player.app.common.generated.resources.ic_github
 import player.app.common.generated.resources.ic_star
+import player.app.common.generated.resources.ic_theme
 import player.app.common.generated.resources.setting_item_about
+import player.app.common.generated.resources.setting_item_color_theme
 import player.app.common.generated.resources.setting_item_rate_app
 import player.app.common.generated.resources.setting_item_source_code
 import player.app.common.generated.resources.setting_label
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.PlayerTopAppBar
 import ua.kucher.player.theme.components.PlayerTopAppBarDefaults
+import ua.kucher.player.theme.components.items.ColorPaletteItem
 import ua.kucher.player.theme.extensions.BottomNavSpacer
 
 @Composable
@@ -42,10 +45,13 @@ internal fun SettingScreen(
     uiState: SettingUiState,
     onRateAppClick: () -> Unit,
     onSourceCodeClick: () -> Unit,
-    onAboutClick: () -> Unit
+    onAboutClick: () -> Unit,
+    onThemeClick: () -> Unit
 ) {
 
     val scrollBehavior = PlayerTopAppBarDefaults.scrollBehavior()
+
+    val colors = uiState.theme.mainColors
 
     Scaffold(
         modifier = Modifier
@@ -79,6 +85,18 @@ internal fun SettingScreen(
                 onClick = onSourceCodeClick
             )
             SettingItem(
+                text = stringResource(Res.string.setting_item_color_theme),
+                painter = painterResource(Res.drawable.ic_theme),
+                onClick = onThemeClick,
+                rightContent = {
+                    ColorPaletteItem(
+                        first = colors.first,
+                        second = colors.second,
+                        third = colors.third
+                    )
+                }
+            )
+            SettingItem(
                 text = stringResource(Res.string.setting_item_about),
                 painter = painterResource(Res.drawable.ic_about),
                 onClick = onAboutClick
@@ -92,7 +110,8 @@ internal fun SettingScreen(
 private fun SettingItem(
     text: String,
     painter: Painter,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    rightContent: @Composable () -> Unit = {}
 ) {
     Row(
         modifier = Modifier
@@ -118,6 +137,7 @@ private fun SettingItem(
             fontStyle = PlayerTheme.typography.h5.fontStyle,
         )
         Spacer(modifier = Modifier.weight(1F))
+        rightContent()
     }
 }
 
@@ -134,7 +154,8 @@ private fun SettingScreenPreview() {
             uiState = SettingUiState(),
             onRateAppClick = {},
             onSourceCodeClick = {},
-            onAboutClick = {}
+            onAboutClick = {},
+            onThemeClick = {}
         )
     }
 }

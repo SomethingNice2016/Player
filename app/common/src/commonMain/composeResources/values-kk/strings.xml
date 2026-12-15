@@ -5,6 +5,7 @@
     <string name="setting_item_source_code">Бастапқы код</string>
     <string name="setting_item_about">Қолданба туралы</string>
     <string name="setting_item_rate_app">Қолданбаны бағалау</string>
+    <string name="setting_item_color_theme">Түс тақырыбы</string>
     <string name="github_url">https://github.com/SomethingNice2016/Player</string>
     <string name="song_item_description">%1$s • %2$s</string>
     <string name="album_item_description">Альбом • %1$s • %2$s трек</string>

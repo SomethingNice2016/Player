@@ -2,43 +2,44 @@ package ua.kucher.player.theme
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import ua.kucher.player.entity.PlayerColorTheme
 import ua.kucher.player.theme.color.LocalPlayerColorScheme
 import ua.kucher.player.theme.color.PlayerColorScheme
-import ua.kucher.player.theme.color.playerDarkColorScheme
-import ua.kucher.player.theme.color.playerLightColorScheme
+import ua.kucher.player.theme.color.playerCrimsonNightColorScheme
+import ua.kucher.player.theme.color.playerEmeraldNightColorScheme
+import ua.kucher.player.theme.color.playerMidnightBlueColorScheme
 import ua.kucher.player.theme.typograpgy.LocalPlayerTypography
 import ua.kucher.player.theme.typograpgy.PlayerTypography
 import ua.kucher.player.theme.typograpgy.playerTypography
 
-internal val LocalThemeIsDark = compositionLocalOf { mutableStateOf(true) }
-
 @Composable
 internal fun PlayerTheme(
-    useDarkTheme: Boolean? = null,
+    theme: PlayerColorTheme,
     content: @Composable () -> Unit
 ) {
 
-    val colorScheme = if (useDarkTheme ?: isSystemInDarkTheme())
-        playerDarkColorScheme()
-    else
-        playerLightColorScheme()
+    val colorScheme = remember(theme) {
+        when (theme) {
+            PlayerColorTheme.MidnightBlue -> playerMidnightBlueColorScheme()
+            PlayerColorTheme.CrimsonNight -> playerCrimsonNightColorScheme()
+            PlayerColorTheme.EmeraldNight -> playerEmeraldNightColorScheme()
+        }
+    }
 
     CompositionLocalProvider(
         LocalPlayerTypography provides playerTypography,
         LocalPlayerColorScheme provides colorScheme,
         LocalIndication provides ripple(
             bounded = true,
-            color = PlayerTheme.colorScheme.rippleColor
+            color = colorScheme.rippleColor
         ),
     ) {
         Box(
