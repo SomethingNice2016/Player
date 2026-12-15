@@ -267,7 +267,7 @@ internal fun MusicPlayerScreen(
                                 width = backgroundImagePixelSize,
                             ),
                             contentDescription = null,
-                            contentScale = ContentScale.Crop
+                            contentScale = ContentScale.Crop,
                         )
                     }
                 }
@@ -318,9 +318,7 @@ internal fun MusicPlayerScreen(
                             .size(artworkSize)
                             .clip(RoundedCornerShape(artworkCorner)),
                         model = rememberImageRequest(
-                            model = remember(placeholder) {
-                                pages[page].value
-                            },
+                            model = pages[page].value,
                             height = artworkPixelSize,
                             width = artworkPixelSize,
                         ),
