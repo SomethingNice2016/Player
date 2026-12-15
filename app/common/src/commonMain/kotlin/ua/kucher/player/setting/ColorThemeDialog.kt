@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.vectorResource
 import player.app.common.generated.resources.Res
 import player.app.common.generated.resources.ic_cross
 import player.app.common.generated.resources.setting_item_color_theme
-import ua.kucher.player.entity.PlayerColorTheme
+import ua.kucher.player.entity.PlayerThemeVariant
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.items.ColorPaletteItem
 import ua.kucher.player.theme.components.items.PlayerMenuIconButton
@@ -33,9 +33,9 @@ import ua.kucher.player.theme.components.items.PlayerMenuIconButton
 @Composable
 internal fun ColorThemeDialog(
     showDialog: Boolean = false,
-    currentTheme: PlayerColorTheme = PlayerColorTheme.MidnightBlue,
+    currentTheme: PlayerThemeVariant = PlayerThemeVariant.MidnightBlue,
     onDismiss: () -> Unit = {},
-    onThemeSelected: (PlayerColorTheme) -> Unit = {}
+    onThemeSelected: (PlayerThemeVariant) -> Unit = {}
 ) {
     if (showDialog) {
         Dialog(onDismissRequest = onDismiss) {
@@ -67,7 +67,7 @@ internal fun ColorThemeDialog(
 
                 Spacer(modifier = Modifier.height(PlayerTheme.dimens.dimens16Px))
 
-                PlayerColorTheme.entries.forEach { entry ->
+                PlayerThemeVariant.entries.forEach { entry ->
 
                     val colors = entry.mainColors
 
@@ -121,7 +121,7 @@ private fun ColorThemeDialogPreview() {
     ) {
         ColorThemeDialog(
             showDialog = true,
-            currentTheme = PlayerColorTheme.MidnightBlue,
+            currentTheme = PlayerThemeVariant.MidnightBlue,
             onThemeSelected = {},
             onDismiss = {}
         )

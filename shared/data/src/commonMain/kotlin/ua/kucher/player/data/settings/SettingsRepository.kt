@@ -1,12 +1,12 @@
 package ua.kucher.player.data.settings
 
 import kotlinx.coroutines.flow.Flow
-import ua.kucher.player.entity.PlayerColorTheme
+import ua.kucher.player.entity.PlayerThemeVariant
 
 interface SettingsRepository {
 
-    fun getColorTheme(): Flow<PlayerColorTheme>
+    fun getColorTheme(): Flow<PlayerThemeVariant>
 
-    suspend fun setColorTheme(theme: PlayerColorTheme): Result<Unit>
+    suspend fun setColorTheme(theme: PlayerThemeVariant): Result<Unit>
 
 }

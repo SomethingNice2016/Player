@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import ua.kucher.player.data.settings.SettingsRepository
-import ua.kucher.player.entity.PlayerColorTheme
+import ua.kucher.player.entity.PlayerThemeVariant
 
 internal class SettingViewModel(
     private val settingsRepository: SettingsRepository
@@ -23,7 +23,7 @@ internal class SettingViewModel(
         initialValue = SettingUiState()
     )
 
-    fun setTheme(theme: PlayerColorTheme) {
+    fun setTheme(theme: PlayerThemeVariant) {
         viewModelScope.launch {
             settingsRepository.setColorTheme(theme)
         }

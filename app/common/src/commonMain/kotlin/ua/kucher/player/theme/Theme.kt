@@ -10,7 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import ua.kucher.player.entity.PlayerColorTheme
+import ua.kucher.player.entity.PlayerThemeVariant
 import ua.kucher.player.theme.color.LocalPlayerColorScheme
 import ua.kucher.player.theme.color.PlayerColorScheme
 import ua.kucher.player.theme.color.playerCrimsonNightColorScheme
@@ -22,21 +22,22 @@ import ua.kucher.player.theme.typograpgy.playerTypography
 
 @Composable
 internal fun PlayerTheme(
-    theme: PlayerColorTheme,
+    theme: PlayerThemeVariant,
     content: @Composable () -> Unit
 ) {
 
     val colorScheme = remember(theme) {
         when (theme) {
-            PlayerColorTheme.MidnightBlue -> playerMidnightBlueColorScheme()
-            PlayerColorTheme.CrimsonNight -> playerCrimsonNightColorScheme()
-            PlayerColorTheme.EmeraldNight -> playerEmeraldNightColorScheme()
+            PlayerThemeVariant.MidnightBlue -> playerMidnightBlueColorScheme()
+            PlayerThemeVariant.CrimsonNight -> playerCrimsonNightColorScheme()
+            PlayerThemeVariant.EmeraldNight -> playerEmeraldNightColorScheme()
         }
     }
 
     CompositionLocalProvider(
         LocalPlayerTypography provides playerTypography,
         LocalPlayerColorScheme provides colorScheme,
+        LocalPlayerThemeVariant provides theme,
         LocalIndication provides ripple(
             bounded = true,
             color = colorScheme.rippleColor
@@ -71,5 +72,10 @@ object PlayerTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalPlayerDimens.current
+
+    val themeVariant: PlayerThemeVariant
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalPlayerThemeVariant.current
 }
 

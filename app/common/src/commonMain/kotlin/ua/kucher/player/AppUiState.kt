@@ -1,9 +1,9 @@
 package ua.kucher.player
 
 import androidx.compose.runtime.Immutable
-import ua.kucher.player.entity.PlayerColorTheme
+import ua.kucher.player.entity.PlayerThemeVariant
 
 @Immutable
 data class AppUiState(
-    val theme: PlayerColorTheme = PlayerColorTheme.MidnightBlue
+    val theme: PlayerThemeVariant = PlayerThemeVariant.MidnightBlue
 )
