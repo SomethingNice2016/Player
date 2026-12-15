@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,11 +30,15 @@ fun App() {
 
     val playerViewModel: MusicPlayerViewModel = koinViewModel()
 
+    val appViewModel: AppViewModel = koinViewModel()
+
+    val appUiState by appViewModel.uiState.collectAsState()
+
     val router: AppRouter = rememberRouter {
         AppRoute.Home()
     }
 
-    PlayerTheme(useDarkTheme = true) {
+    PlayerTheme(theme = appUiState.theme) {
 
         var playerExpanded by remember {
             mutableStateOf(false)

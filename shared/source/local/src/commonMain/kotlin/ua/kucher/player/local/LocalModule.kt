@@ -6,12 +6,16 @@ import ua.kucher.player.local.album.AlbumLocalSource
 import ua.kucher.player.local.album.AlbumLocalSourceImpl
 import ua.kucher.player.local.artist.ArtistLocalSource
 import ua.kucher.player.local.artist.ArtistLocalSourceImpl
+import ua.kucher.player.local.settings.SettingsLocalSource
+import ua.kucher.player.local.settings.SettingsLocalSourceImpl
 import ua.kucher.player.local.song.SongLocalSource
 import ua.kucher.player.local.song.SongLocalSourceImpl
 
 val localModule = module {
 
     includes(localPlatformModule)
+
+    single<PlayerDataStore> { PlayerDataStoreImpl(get()) }
 
     single {
         get<RoomDatabase.Builder<PlayerDatabase>>()
@@ -24,6 +28,12 @@ val localModule = module {
     factory { get<PlayerDatabase>().getAlbumDao() }
     factory { get<PlayerDatabase>().getArtistDao() }
     factory { get<PlayerDatabase>().getPlaylistDao() }
+
+    single<SettingsLocalSource> {
+        SettingsLocalSourceImpl(
+            dataStore = get()
+        )
+    }
 
     single<AlbumLocalSource> {
         AlbumLocalSourceImpl(

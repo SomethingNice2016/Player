@@ -41,6 +41,8 @@ import player.app.common.generated.resources.albums
 import player.app.common.generated.resources.albums_count
 import player.app.common.generated.resources.artists
 import player.app.common.generated.resources.artists_count
+import player.app.common.generated.resources.default_song_artwork_crimson_night_mini
+import player.app.common.generated.resources.default_song_artwork_emerald_night_mini
 import player.app.common.generated.resources.default_song_artwork_mini
 import player.app.common.generated.resources.favorites
 import player.app.common.generated.resources.home_label
@@ -59,6 +61,7 @@ import player.app.common.generated.resources.tracks_count
 import ua.kucher.player.common.ArtistUi
 import ua.kucher.player.common.SongUi
 import ua.kucher.player.core.ui.utils.canScroll
+import ua.kucher.player.entity.PlayerThemeVariant
 import ua.kucher.player.theme.PlayerTheme
 import ua.kucher.player.theme.components.PlayerTopAppBar
 import ua.kucher.player.theme.components.PlayerTopAppBarDefaults
@@ -214,7 +217,13 @@ internal fun HomeScreen(
                         )
                     }
 
-                    val songPlaceholder = painterResource(Res.drawable.default_song_artwork_mini)
+                    val songPlaceholderRes = when (PlayerTheme.themeVariant) {
+                        PlayerThemeVariant.MidnightBlue -> Res.drawable.default_song_artwork_mini
+                        PlayerThemeVariant.CrimsonNight -> Res.drawable.default_song_artwork_crimson_night_mini
+                        PlayerThemeVariant.EmeraldNight -> Res.drawable.default_song_artwork_emerald_night_mini
+                    }
+
+                    val songPlaceholder = painterResource(songPlaceholderRes)
 
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),

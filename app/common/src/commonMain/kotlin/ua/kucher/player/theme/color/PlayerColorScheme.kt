@@ -20,22 +20,7 @@ data class PlayerColorScheme(
     val iconsMain: Color
 )
 
-internal fun playerLightColorScheme() = PlayerColorScheme(
-    primaryBackground = PlayerPaletteTokens.LightGray,
-    secondaryBackground = PlayerPaletteTokens.White,
-    seekbarProgressColor = PlayerPaletteTokens.RoyalPurple,
-    seekbarColor = PlayerPaletteTokens.RoyalPurple.copy(alpha = 0.25f),
-    menuEnableButton = PlayerPaletteTokens.RoyalPurple,
-    menuDisableButton = PlayerPaletteTokens.GrayText,
-    favoriteEnableButton = PlayerPaletteTokens.BrightRed,
-    primaryTextColor = PlayerPaletteTokens.DarkText,
-    secondaryTextColor = PlayerPaletteTokens.GrayText,
-    rippleColor = PlayerPaletteTokens.RoyalPurple.copy(alpha = 0.12f),
-    borderMain = PlayerPaletteTokens.LightBorder,
-    iconsMain = PlayerPaletteTokens.DarkText
-)
-
-internal fun playerDarkColorScheme() = PlayerColorScheme(
+internal fun playerMidnightBlueColorScheme() = PlayerColorScheme(
     primaryBackground = PlayerPaletteTokens.MidnightBlueSurface,
     secondaryBackground = PlayerPaletteTokens.MidnightBlue,
     seekbarProgressColor = PlayerPaletteTokens.White,
@@ -50,6 +35,36 @@ internal fun playerDarkColorScheme() = PlayerColorScheme(
     iconsMain = PlayerPaletteTokens.White
 )
 
+internal fun playerCrimsonNightColorScheme() = PlayerColorScheme(
+    primaryBackground = PlayerPaletteTokens.CrimsonRedSurface,
+    secondaryBackground = PlayerPaletteTokens.CrimsonRed,
+    seekbarProgressColor = PlayerPaletteTokens.White,
+    seekbarColor = PlayerPaletteTokens.White.copy(alpha = 0.5F),
+    menuEnableButton = PlayerPaletteTokens.CrimsonAccent,
+    menuDisableButton = PlayerPaletteTokens.MediumGray,
+    favoriteEnableButton = PlayerPaletteTokens.BrightRed,
+    primaryTextColor = PlayerPaletteTokens.White,
+    secondaryTextColor = PlayerPaletteTokens.MediumGray,
+    rippleColor = PlayerPaletteTokens.CrimsonAccent.copy(alpha = 0.15F),
+    borderMain = PlayerPaletteTokens.White.copy(alpha = 0.25F),
+    iconsMain = PlayerPaletteTokens.White
+)
+
+internal fun playerEmeraldNightColorScheme() = PlayerColorScheme(
+    primaryBackground = PlayerPaletteTokens.EmeraldGreenSurface,
+    secondaryBackground = PlayerPaletteTokens.EmeraldGreen,
+    seekbarProgressColor = PlayerPaletteTokens.White,
+    seekbarColor = PlayerPaletteTokens.White.copy(alpha = 0.5F),
+    menuEnableButton = PlayerPaletteTokens.EmeraldAccent,
+    menuDisableButton = PlayerPaletteTokens.MediumGray,
+    favoriteEnableButton = PlayerPaletteTokens.BrightRed,
+    primaryTextColor = PlayerPaletteTokens.White,
+    secondaryTextColor = PlayerPaletteTokens.MediumGray,
+    rippleColor = PlayerPaletteTokens.EmeraldAccent.copy(alpha = 0.15F),
+    borderMain = PlayerPaletteTokens.White.copy(alpha = 0.25F),
+    iconsMain = PlayerPaletteTokens.White
+)
+
 internal val LocalPlayerColorScheme = staticCompositionLocalOf {
-    playerDarkColorScheme()
+    playerMidnightBlueColorScheme()
 }

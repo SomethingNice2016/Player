@@ -19,6 +19,12 @@ import ua.kucher.player.song.search.SongsSearchViewModel
 internal val viewModelsModule = module {
 
     viewModel {
+        AppViewModel(
+            settingsRepository = get()
+        )
+    }
+
+    viewModel {
         MusicPlayerViewModel(
             playbackController = get(),
             songRepository = get(),
@@ -91,7 +97,9 @@ internal val viewModelsModule = module {
     }
 
     viewModel {
-        SettingViewModel()
+        SettingViewModel(
+            settingsRepository = get()
+        )
     }
 
     viewModel { [songId: Long] ->

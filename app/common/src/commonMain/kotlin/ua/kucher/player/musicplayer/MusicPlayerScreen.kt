@@ -40,6 +40,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.vectorResource
 import player.app.common.generated.resources.Res
 import player.app.common.generated.resources.default_song_artwork
+import player.app.common.generated.resources.default_song_artwork_crimson_night
+import player.app.common.generated.resources.default_song_artwork_emerald_night
 import player.app.common.generated.resources.ic_arrow_down
 import player.app.common.generated.resources.ic_cast
 import player.app.common.generated.resources.ic_options
@@ -50,6 +52,7 @@ import ua.kucher.player.core.ui.utils.rememberNavigationBarHeight
 import ua.kucher.player.core.ui.utils.rememberScreenSizeHeight
 import ua.kucher.player.core.ui.utils.rememberScreenSizeWidth
 import ua.kucher.player.core.ui.utils.rememberStatusBarHeight
+import ua.kucher.player.entity.PlayerThemeVariant
 import ua.kucher.player.playback.PlaybackController
 import ua.kucher.player.song.allsongs.AllSongScreen
 import ua.kucher.player.song.allsongs.AllSongUiState
@@ -166,7 +169,13 @@ internal fun MusicPlayerScreen(
 
     val appbarAlpha = playerSheetAlpha
 
-    val placeholder = painterResource(Res.drawable.default_song_artwork)
+    val placeholderRes = when (PlayerTheme.themeVariant) {
+        PlayerThemeVariant.MidnightBlue -> Res.drawable.default_song_artwork
+        PlayerThemeVariant.CrimsonNight -> Res.drawable.default_song_artwork_crimson_night
+        PlayerThemeVariant.EmeraldNight -> Res.drawable.default_song_artwork_emerald_night
+    }
+
+    val placeholder = painterResource(placeholderRes)
 
     Box(modifier = modifier.fillMaxSize()) {
 
@@ -309,7 +318,9 @@ internal fun MusicPlayerScreen(
                             .size(artworkSize)
                             .clip(RoundedCornerShape(artworkCorner)),
                         model = rememberImageRequest(
-                            model = pages[page].value,
+                            model = remember(placeholder) {
+                                pages[page].value
+                            },
                             height = artworkPixelSize,
                             width = artworkPixelSize,
                         ),
